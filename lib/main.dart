@@ -21,6 +21,8 @@ class MyApp extends StatelessWidget {
       routes: {
         '/form': (_) => const FormMahasiswaPage(),
         '/list': (_) => const DaftarMahasiswaPage(),
+        '/dosen': (_) => const DaftarDosenPage(),
+        '/matakuliah': (_) => const DaftarMatakuliahPage(),
         '/tentang': (_) => const TentangAplikasiPage(),
         '/pengaturan': (_) => const PengaturanPage(),
       },
@@ -61,6 +63,22 @@ class MainWithDrawer extends StatelessWidget {
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/list');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.people),
+              title: const Text('Daftar Dosen'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/dosen');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.book),
+              title: const Text('Daftar Matakuliah'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/matakuliah');
               },
             ),
             ListTile(
@@ -119,6 +137,30 @@ class DaftarMahasiswaPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text("Daftar Mahasiswa")),
       body: const Center(child: Text("Halaman daftar mahasiswa masih kosong.")),
+    );
+  }
+}
+
+class DaftarDosenPage extends StatelessWidget {
+  const DaftarDosenPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Daftar Dosen")),
+      body: const Center(child: Text("Halaman daftar dosen masih kosong.")),
+    );
+  }
+}
+
+class DaftarMatakuliahPage extends StatelessWidget {
+  const DaftarMatakuliahPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Daftar Matakuliah")),
+      body: const Center(child: Text("Halaman daftar matakuliah masih kosong.")),
     );
   }
 }
